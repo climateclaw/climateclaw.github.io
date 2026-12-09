@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ClimateClaw is an AI assistant for exploring, analysing, and visualising climate data at DKRZ.">
+  <meta name="keywords" content="ClimateClaw, DKRZ, Freva, climate science, AI, climate data, scientific analysis">
+  <meta name="author" content="DKRZ">
+  <link rel="canonical" href="https://freva-org.github.io/climateclaw.github.io/">
+  <meta property="og:title" content="ClimateClaw – AI Assistant for Climate Research">
+  <meta property="og:description" content="Explore climate datasets, execute scientific analysis, and create visualisations through natural conversation.">
+  <meta property="og:url" content="https://freva-org.github.io/climateclaw.github.io/">
+  <meta property="og:type" content="website">
+  <!-- TODO: Add social-preview.png to enable Open Graph/Twitter preview images.
+  <meta property="og:image" content="https://freva-org.github.io/climateclaw.github.io/social-preview.png">
+  <meta name="twitter:image" content="https://freva-org.github.io/climateclaw.github.io/social-preview.png">
+  -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ClimateClaw – AI Assistant for Climate Research">
+  <meta name="twitter:description" content="Climate data exploration and scientific analysis through natural conversation.">
+  <title>ClimateClaw | AI Assistant for Climate Research</title>
+  <!-- TODO: Add a ClimateClaw favicon, then uncomment:
+  <link rel="icon" type="image/png" href="logo.png">
+  -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --blue: #4895ef; --blue-bright: #90caf9; --text: #f0f0f0; --muted: #c1cbd5; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: 'DM Sans', 'Segoe UI', sans-serif; background: #121212; color: var(--text); }
+    a { color: var(--blue-bright); }
+    header { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 2rem; background: rgba(31,31,31,.94); border-bottom: 1px solid #333; }
+    .brand { display: flex; align-items: center; gap: .6rem; font-size: 1.25rem; font-weight: 700; color: white; text-decoration: none; }
+    .brand-icon { display: inline-grid; place-items: center; width: 40px; height: 40px; border: 1px solid #536a83; border-radius: 12px; color: var(--blue-bright); }
+    nav { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; }
+    nav a { text-decoration: none; }
+    nav a:hover, nav a:focus-visible { text-decoration: underline; }
+    .slide { min-height: calc(100vh - 73px); padding: 4rem 1.5rem 5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; scroll-margin-top: 73px; position: relative; background: #1c1c1e; background-image: radial-gradient(circle at top left, rgba(72,149,239,.2), transparent 60%), radial-gradient(circle at bottom right, rgba(58,217,190,.12), transparent 60%); }
+    .slide:nth-of-type(even) { background-color: #191b20; }
+    h1 { font-size: clamp(2.4rem, 5vw, 4rem); margin: 0 0 1rem; }
+    h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); margin: 0 0 1rem; }
+    p { font-size: 1.1rem; line-height: 1.65; max-width: 720px; margin: 0 auto 1.5rem; }
+    .lead { font-size: 1.3rem; }
+    .features { max-width: 720px; text-align: left; line-height: 1.9; font-size: 1.12rem; margin: 1rem auto 1.5rem; }
+    .features li { padding-left: .3rem; }
+    .placeholder { display: grid; place-items: center; gap: .7rem; width: min(840px, 100%); min-height: 280px; padding: 2rem; margin: 1.3rem auto; border: 2px dashed #5e7188; border-radius: 12px; background: rgba(10,23,37,.5); }
+    .placeholder .symbol { font-size: 2.7rem; }
+    .placeholder strong { font-size: 1.2rem; }
+    .placeholder small { color: var(--muted); font-size: .95rem; }
+    .placeholder code { overflow-wrap: anywhere; color: var(--blue-bright); }
+    .placeholder.video { aspect-ratio: 16 / 9; min-height: unset; }
+    .nav-buttons { margin-top: 1.3rem; }
+    .button, .link-card { display: inline-block; padding: .8rem 1.4rem; border-radius: 28px; color: #fff; background: linear-gradient(135deg,#247cc7,#5458c4); text-decoration: none; font-weight: 700; transition: transform .2s ease, filter .2s ease; }
+    .button:hover, .link-card:hover { transform: translateY(-2px); filter: brightness(1.12); }
+    .link-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; max-width: 820px; margin: 1.5rem 0; }
+    .link-card { border-radius: 8px; background: #25364b; border: 1px solid #405876; }
+    footer { padding: 1.5rem; background: #1f1f1f; border-top: 1px solid #333; text-align: center; }
+    footer p { margin: 0 auto; font-size: .9rem; }
+    @media (max-width: 600px) {
+      header { padding: .8rem 1rem; }
+      nav { gap: .7rem; font-size: .9rem; }
+      .slide { padding: 3rem 1rem; }
+      .placeholder { padding: 1rem; }
+      .features { padding-left: 1.5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button, .link-card { transition: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#intro"><span class="brand-icon" aria-hidden="true">🌍</span><span>ClimateClaw</span></a>
+    <!-- TODO: Replace the emoji with the official logo once uploaded. -->
+    <nav aria-label="Main navigation">
+      <a href="#slide0">Features</a>
+      <a href="#slide5">Integration</a>
+      <a href="#slide6">Get started</a>
+      <a href="https://github.com/freva-org/climateclaw" target="_blank" rel="noopener noreferrer" aria-label="ClimateClaw source code on GitHub">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="slide" id="intro">
+      <h1>Welcome to ClimateClaw</h1>
+      <p class="lead">Your AI assistant for climate research.</p>
+      <p>ClimateClaw connects natural-language questions with scientific data, computational tools, and analysis workflows at DKRZ.</p>
+      <ul class="features">
+        <li>🔎 Discover and explore climate datasets</li>
+        <li>📊 Analyse data and generate scientific visualisations</li>
+        <li>🐍 Generate, execute, and refine Python code</li>
+        <li>📚 Consult scientific documentation and repositories</li>
+        <li>💻 Use ClimateClaw on the web or in JupyterHub</li>
+      </ul>
+      <div class="nav-buttons"><a class="button" href="#slide0">Start Exploring ↓</a></div>
+    </section>
+
+    <section class="slide" id="slide0">
+      <h2>🔎 Discover and Explore Climate Data</h2>
+      <p>Find relevant datasets using natural language, then inspect metadata, variables, coordinates, and available time periods before analysis.</p>
+      <!-- TODO: Replace this placeholder with a real data-discovery video or image. -->
+      <div class="placeholder video" role="img" aria-label="Placeholder for ClimateClaw dataset discovery demonstration">
+        <span class="symbol" aria-hidden="true">🎬</span>
+        <strong>Data discovery demo</strong>
+        <small>Replace with a short screen recording</small>
+        <code>assets/videos/data-discovery.mp4</code>
+      </div>
+      <div class="nav-buttons"><a class="button" href="#slide1">More ↓</a></div>
+    </section>
+
+    <section class="slide" id="slide1">
+      <h2>📊 Analyse and Visualise Climate Data</h2>
+      <p>Turn questions into executable Python analyses and scientific plots, and refine your results in the conversation.</p>
+      <!-- TODO: Add analysis demo; use a video element with controls when asset exists. -->
+      <div class="placeholder video" role="img" aria-label="Placeholder for scientific analysis demonstration">
+        <span class="symbol" aria-hidden="true">🎬</span>
+        <strong>Scientific analysis demo</strong>
+        <small>Example: ERA5 temperature maps or time-series analysis</small>
+        <code>assets/videos/scientific-analysis.mp4</code>
+      </div>
+      <div class="nav-buttons"><a class="button" href="#slide2">More ↓</a></div>
+    </section>
+
+    <section class="slide" id="slide2">
+      <h2>🗂️ Work With Your Own Data</h2>
+      <p>Explore user-provided scientific datasets on DKRZ systems and adapt analysis code to their actual structure.</p>
+      <!-- TODO: Replace with user-data demonstration. -->
+      <div class="placeholder video" role="img" aria-label="Placeholder for user data demonstration">
+        <span class="symbol" aria-hidden="true">🎬</span>
+        <strong>Bring-your-own-data demo</strong>
+        <small>Example: inspect and analyse a NetCDF or Zarr dataset</small>
+        <code>assets/videos/user-data.mp4</code>
+      </div>
+      <div class="nav-buttons"><a class="button" href="#slide3">More ↓</a></div>
+    </section>
+
+    <section class="slide" id="slide3">
+      <h2>📚 Access Scientific Knowledge</h2>
+      <p>Retrieve relevant documentation and information from scientific software repositories to help answer domain-specific research questions.</p>
+      <!-- TODO: Replace with repository/documentation search demonstration. -->
+      <div class="placeholder video" role="img" aria-label="Placeholder for scientific knowledge retrieval demonstration">
+        <span class="symbol" aria-hidden="true">🎬</span>
+        <strong>Documentation and code search demo</strong>
+        <small>Example: a question about scientific software at DKRZ</small>
+        <code>assets/videos/knowledge-retrieval.mp4</code>
+      </div>
+      <div class="nav-buttons"><a class="button" href="#slide4">More ↓</a></div>
+    </section>
+
+    <section class="slide" id="slide4">
+      <h2>🔄 From Questions to Scientific Workflows</h2>
+      <p>Combine discovery, data inspection, execution, visualisation, and iterative refinement in a single conversation.</p>
+      <!-- TODO: Replace with an end-to-end ClimateClaw demo. -->
+      <div class="placeholder video" role="img" aria-label="Placeholder for end-to-end scientific workflow demonstration">
+        <span class="symbol" aria-hidden="true">🎬</span>
+        <strong>End-to-end workflow demo</strong>
+        <small>From a scientific question to a generated figure</small>
+        <code>assets/videos/full-workflow.mp4</code>
+      </div>
+      <div class="nav-buttons"><a class="button" href="#slide5">More ↓</a></div>
+    </section>
+
+    <section class="slide" id="slide5">
+      <h2>💻 Use ClimateClaw Where You Work</h2>
+      <p>Access ClimateClaw through its web interface or use the integration for DKRZ JupyterHub.</p>
+      <!-- TODO: Add side-by-side screenshots of both interfaces. -->
+      <div class="placeholder" role="img" aria-label="Placeholder for web and JupyterHub screenshots">
+        <span class="symbol" aria-hidden="true">🖥️</span>
+        <strong>Web interface + JupyterHub screenshots</strong>
+        <code>assets/images/web-interface.png</code>
+        <code>assets/images/jupyterhub.png</code>
+      </div>
+      <div class="nav-buttons"><a class="button" href="#slide6">More ↓</a></div>
+    </section>
+
+    <section class="slide" id="slide6">
+      <h2>📬 Get Started with ClimateClaw</h2>
+      <p>Available to DKRZ users. Explore the application, read the guides, or share your feedback.</p>
+      <div class="link-cards">
+        <a class="link-card" href="https://gems.dkrz.de/">🌍 Open ClimateClaw</a>
+        <a class="link-card" href="https://pad.gwdg.de/s/NTYoTXRkPv">📚 Web User Guide</a>
+        <a class="link-card" href="https://github.com/freva-org/dkrz-jupyter-ai/blob/climateclaw/dkrz_jupyterhub.md">💻 JupyterHub Guide</a>
+        <a class="link-card" href="https://github.com/freva-org/climateclaw">⌨️ Source Code</a>
+        <a class="link-card" href="mailto:freva@dkrz.de">✉️ Questions &amp; Feedback</a>
+      </div>
+      <!-- TODO: Add a feedback questionnaire link when the final URL is available. -->
+      <div class="nav-buttons"><a class="button" href="#intro">Back to Top ↑</a></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year">2026</span> ClimateClaw · DKRZ · Freva</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const sections = Array.from(document.querySelectorAll('.slide'));
+    function scrollToSlide(direction) {
+      const currentIndex = sections.reduce((closest, section, index) => {
+        return section.getBoundingClientRect().top <= window.innerHeight / 2 ? index : closest;
+      }, 0);
+      const nextIndex = Math.min(Math.max(currentIndex + direction, 0), sections.length - 1);
+      sections[nextIndex].scrollIntoView({ behavior: 'smooth' });
+    }
+    document.addEventListener('keydown', (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey ||
+          ['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(document.activeElement.tagName)) return;
+      if (event.code === 'ArrowDown' || event.code === 'PageDown') {
+        event.preventDefault();
+        scrollToSlide(1);
+      } else if (event.code === 'ArrowUp' || event.code === 'PageUp') {
+        event.preventDefault();
+        scrollToSlide(-1);
+      }
+    });
+  </script>
+</body>
+</html>
