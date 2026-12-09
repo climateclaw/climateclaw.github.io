@@ -6,75 +6,434 @@
   <meta name="description" content="ClimateClaw is an AI assistant for exploring, analysing, and visualising climate data at DKRZ.">
   <meta name="keywords" content="ClimateClaw, DKRZ, Freva, climate science, AI, climate data, scientific analysis">
   <meta name="author" content="DKRZ">
-  <link rel="canonical" href="https://freva-org.github.io/climateclaw.github.io/">
+  <link rel="canonical" href="https://climateclaw.github.io/">
   <meta property="og:title" content="ClimateClaw – AI Assistant for Climate Research">
   <meta property="og:description" content="Explore climate datasets, execute scientific analysis, and create visualisations through natural conversation.">
-  <meta property="og:url" content="https://freva-org.github.io/climateclaw.github.io/">
+  <meta property="og:url" content="https://climateclaw.github.io/">
   <meta property="og:type" content="website">
-  <!-- TODO: Add social-preview.png to enable Open Graph/Twitter preview images.
-  <meta property="og:image" content="https://freva-org.github.io/climateclaw.github.io/social-preview.png">
-  <meta name="twitter:image" content="https://freva-org.github.io/climateclaw.github.io/social-preview.png">
-  -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ClimateClaw – AI Assistant for Climate Research">
   <meta name="twitter:description" content="Climate data exploration and scientific analysis through natural conversation.">
   <title>ClimateClaw | AI Assistant for Climate Research</title>
-  <!-- TODO: Add a ClimateClaw favicon, then uncomment:
-  <link rel="icon" type="image/png" href="logo.png">
-  -->
+
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root { --blue: #4895ef; --blue-bright: #90caf9; --text: #f0f0f0; --muted: #c1cbd5; }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; font-family: 'DM Sans', 'Segoe UI', sans-serif; background: #121212; color: var(--text); }
-    a { color: var(--blue-bright); }
-    header { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 2rem; background: rgba(31,31,31,.94); border-bottom: 1px solid #333; }
-    .brand { display: flex; align-items: center; gap: .6rem; font-size: 1.25rem; font-weight: 700; color: white; text-decoration: none; }
-    .brand-icon { display: inline-grid; place-items: center; width: 40px; height: 40px; border: 1px solid #536a83; border-radius: 12px; color: var(--blue-bright); }
-    nav { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; }
-    nav a { text-decoration: none; }
-    nav a:hover, nav a:focus-visible { text-decoration: underline; }
-    .slide { min-height: calc(100vh - 73px); padding: 4rem 1.5rem 5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; scroll-margin-top: 73px; position: relative; background: #1c1c1e; background-image: radial-gradient(circle at top left, rgba(72,149,239,.2), transparent 60%), radial-gradient(circle at bottom right, rgba(58,217,190,.12), transparent 60%); }
-    .slide:nth-of-type(even) { background-color: #191b20; }
-    h1 { font-size: clamp(2.4rem, 5vw, 4rem); margin: 0 0 1rem; }
-    h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); margin: 0 0 1rem; }
-    p { font-size: 1.1rem; line-height: 1.65; max-width: 720px; margin: 0 auto 1.5rem; }
-    .lead { font-size: 1.3rem; }
-    .features { max-width: 720px; text-align: left; line-height: 1.9; font-size: 1.12rem; margin: 1rem auto 1.5rem; }
-    .features li { padding-left: .3rem; }
-    .placeholder { display: grid; place-items: center; gap: .7rem; width: min(840px, 100%); min-height: 280px; padding: 2rem; margin: 1.3rem auto; border: 2px dashed #5e7188; border-radius: 12px; background: rgba(10,23,37,.5); }
-    .placeholder .symbol { font-size: 2.7rem; }
-    .placeholder strong { font-size: 1.2rem; }
-    .placeholder small { color: var(--muted); font-size: .95rem; }
-    .placeholder code { overflow-wrap: anywhere; color: var(--blue-bright); }
-    .placeholder.video { aspect-ratio: 16 / 9; min-height: unset; }
-    .nav-buttons { margin-top: 1.3rem; }
-    .button, .link-card { display: inline-block; padding: .8rem 1.4rem; border-radius: 28px; color: #fff; background: linear-gradient(135deg,#247cc7,#5458c4); text-decoration: none; font-weight: 700; transition: transform .2s ease, filter .2s ease; }
-    .button:hover, .link-card:hover { transform: translateY(-2px); filter: brightness(1.12); }
-    .link-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; max-width: 820px; margin: 1.5rem 0; }
-    .link-card { border-radius: 8px; background: #25364b; border: 1px solid #405876; }
-    footer { padding: 1.5rem; background: #1f1f1f; border-top: 1px solid #333; text-align: center; }
-    footer p { margin: 0 auto; font-size: .9rem; }
-    @media (max-width: 600px) {
-      header { padding: .8rem 1rem; }
-      nav { gap: .7rem; font-size: .9rem; }
-      .slide { padding: 3rem 1rem; }
-      .placeholder { padding: 1rem; }
-      .features { padding-left: 1.5rem; }
+    :root{
+      --blue: #4895ef;
+      --blue-bright: #90caf9;
+      --text: #f0f0f0;
+      --muted: #c1cbd5;
     }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button, .link-card { transition: none; } }
+
+    *{
+      box-sizing: border-box;
+    }
+
+    html{
+      scroll-behavior: smooth;
+    }
+
+    body{
+      margin: 0;
+      font-family: 'DM Sans', 'Segoe UI', sans-serif;
+      background: #121212;
+      color: var(--text);
+    }
+
+    a{
+      color: var(--blue-bright);
+    }
+
+    header{
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 2rem;
+      background: rgba(31,31,31,.94);
+      border-bottom: 1px solid #333;
+    }
+
+    .brand{
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: white;
+      text-decoration: none;
+    }
+
+    .brand-icon{
+      display: inline-grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid #536a83;
+      border-radius: 12px;
+      color: var(--blue-bright);
+    }
+
+    nav{
+      display: flex;
+      gap: 1.2rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    nav a{
+      text-decoration: none;
+    }
+
+    nav a:hover, nav a:focus-visible{
+      text-decoration: underline;
+    }
+
+    .slide{
+      min-height: calc(100vh - 73px);
+      padding: 4rem 1.5rem 5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      scroll-margin-top: 73px;
+      position: relative;
+      background: #1c1c1e;
+      background-image: radial-gradient(circle at top left, rgba(72,149,239,.2), transparent 60%), radial-gradient(circle at bottom right, rgba(58,217,190,.12), transparent 60%);
+    }
+
+    .slide:nth-of-type(even){
+      background-color: #191b20;
+    }
+
+    h1{
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      margin: 0 0 1rem;
+    }
+
+    h2{
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      margin: 0 0 1rem;
+    }
+
+    p{
+      font-size: 1.1rem;
+      line-height: 1.65;
+      max-width: 720px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .lead{
+      font-size: 1.3rem;
+    }
+
+    .features{
+      max-width: 720px;
+      text-align: left;
+      line-height: 1.9;
+      font-size: 1.12rem;
+      margin: 1rem auto 1.5rem;
+    }
+
+    .features li{
+      padding-left: .3rem;
+    }
+
+    .placeholder .symbol{
+      font-size: 2.7rem;
+    }
+
+    .placeholder small{
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .placeholder.video{
+      aspect-ratio: 16 / 9;
+      min-height: unset;
+    }
+
+    .nav-buttons{
+      margin-top: 1.3rem;
+    }
+
+    .button, .link-card{
+      display: inline-block;
+      padding: .8rem 1.4rem;
+      border-radius: 28px;
+      color: #fff;
+      background: linear-gradient(135deg,#247cc7,#5458c4);
+      text-decoration: none;
+      font-weight: 700;
+      transition: transform .2s ease, filter .2s ease;
+    }
+
+    .button:hover, .link-card:hover{
+      transform: translateY(-2px);
+      filter: brightness(1.12);
+    }
+
+    .link-cards{
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      max-width: 820px;
+      margin: 1.5rem 0;
+    }
+
+    .link-card{
+      border-radius: 8px;
+      background: #25364b;
+      border: 1px solid #405876;
+    }
+
+    footer{
+      padding: 1.5rem;
+      background: #1f1f1f;
+      border-top: 1px solid #333;
+      text-align: center;
+    }
+
+    footer p{
+      margin: 0 auto;
+      font-size: .9rem;
+    }
+
+    @media (max-width: 600px){
+      header{
+        padding: .8rem 1rem;
+      }
+      nav{
+        gap: .7rem;
+        font-size: .9rem;
+      }
+      .slide{
+        padding: 3rem 1rem;
+      }
+      .features{
+        padding-left: 1.5rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      html{
+        scroll-behavior: auto;
+      }
+      .button, .link-card{
+        transition: none;
+      }
+    }
+
+    .newsletter{
+      padding: 4rem 1.5rem;
+      text-align: center;
+      background: linear-gradient(135deg, #17283c, #1c1c1e);
+      border-top: 1px solid #333;
+      scroll-margin-top: 73px;
+    }
+
+    .newsletter h2{
+      margin-bottom: 1rem;
+    }
+
+    .newsletter p{
+      color: #c1cbd5;
+    }
+
+    .newsletter-contact{
+      margin-top: 2rem;
+      margin-bottom: 0;
+      font-size: 0.95rem;
+    }
+
+    .interface-images{
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 2rem;
+      width: 100%;
+      max-width: 1000px;
+      margin: 2rem auto;
+    }
+
+    .interface-images figure{
+      flex: 1;
+      min-width: 0;
+      margin: 0;
+    }
+
+    .interface-images img{
+      width: 100%;
+      max-height: 40vh;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .interface-images figcaption{
+      margin-top: 1rem;
+      font-size: 1.1rem;
+      color: #c1cbd5;
+    }
+
+    .video-gallery{
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      width: 100%;
+      max-width: 1100px;
+      margin: 2rem auto;
+    }
+
+    .video-gallery > .video-card:only-child{
+      width: 420px;
+    }
+
+    .video-card{
+      position: relative;
+      width: 300px;
+      max-width: 100%;
+      padding: 0;
+      overflow: hidden;
+      background: #17283c;
+      color: white;
+      border: 1px solid #405876;
+      border-radius: 12px;
+      cursor: pointer;
+      font: inherit;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .video-card:hover{
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .video-card img{
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: contain;
+      background: #12243b;
+    }
+
+    .play-icon{
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(0, 0, 0, 0.65);
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+    }
+
+    .video-label{
+      display: block;
+      padding: 1rem 1rem 0.4rem;
+      font-weight: 600;
+    }
+
+    .video-description{
+      display: block;
+      padding: 0 1rem 1rem;
+      font-size: 0.85rem;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    /* Expanded video player */
+    #video-modal{
+      width: 90vw;
+      max-width: 1400px;
+      max-height: 95vh;
+      padding: 2.5rem 1rem 1rem;
+      background: #121212;
+      border: 1px solid #405876;
+      border-radius: 12px;
+      overflow: auto;
+    }
+
+    #video-modal::backdrop{
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(5px);
+    }
+
+    #modal-video{
+      display: block;
+      width: 100%;
+      max-height: 80vh;
+      object-fit: contain;
+      margin: auto;
+    }
+
+    .close-modal{
+      position: absolute;
+      top: 0;
+      right: 12px;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 32px;
+      cursor: pointer;
+    }
+
+    .video-preview {
+      position: relative;
+      display: block;
+    }
+
+    .video-card:focus-visible,
+    .close-modal:focus-visible {
+      outline: 2px solid var(--blue-bright);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-wrap: wrap;
+      }
+
+      .interface-images {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .interface-images figure {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .video-card {
+        transition: none;
+      }
+    }
   </style>
 </head>
+
 <body>
   <header>
-    <a class="brand" href="#intro"><span class="brand-icon" aria-hidden="true">🌍</span><span>ClimateClaw</span></a>
-    <!-- TODO: Replace the emoji with the official logo once uploaded. -->
+    <a class="brand" href="#intro">ClimateClaw</a>
     <nav aria-label="Main navigation">
       <a href="#slide0">Features</a>
       <a href="#slide5">Integration</a>
       <a href="#slide6">Get started</a>
-      <a href="https://github.com/freva-org/climateclaw" target="_blank" rel="noopener noreferrer" aria-label="ClimateClaw source code on GitHub">GitHub ↗</a>
+      <a href="#newsletter">Newsletter</a>
+      <a href="https://github.com/freva-org/climateclaw"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="ClimateClaw source code on GitHub">
+        GitHub ↗
+      </a>
     </nav>
   </header>
 
@@ -87,102 +446,241 @@
         <li>🔎 Discover and explore climate datasets</li>
         <li>📊 Analyse data and generate scientific visualisations</li>
         <li>🐍 Generate, execute, and refine Python code</li>
-        <li>📚 Consult scientific documentation and repositories</li>
+        <li>📚 Consult scientific documentation and online resources</li>
         <li>💻 Use ClimateClaw on the web or in JupyterHub</li>
       </ul>
-      <div class="nav-buttons"><a class="button" href="#slide0">Start Exploring ↓</a></div>
+      <div class="nav-buttons">
+        <a class="button" href="#slide0">Start Exploring ↓</a>
+      </div>
     </section>
 
     <section class="slide" id="slide0">
       <h2>🔎 Discover and Explore Climate Data</h2>
-      <p>Find relevant datasets using natural language, then inspect metadata, variables, coordinates, and available time periods before analysis.</p>
-      <!-- TODO: Replace this placeholder with a real data-discovery video or image. -->
-      <div class="placeholder video" role="img" aria-label="Placeholder for ClimateClaw dataset discovery demonstration">
-        <span class="symbol" aria-hidden="true">🎬</span>
-        <strong>Data discovery demo</strong>
-        <small>Replace with a short screen recording</small>
-        <code>assets/videos/data-discovery.mp4</code>
+      <p>
+        Discover relevant climate datasets using natural language.
+        Explore data availability, inspect metadata, and understand
+        dataset characteristics before starting your analysis.
+      </p>
+
+      <div class="video-gallery">
+        <button type="button" class="video-card"
+                onclick="openVideo('assets/videos/data-discovery-exploration.mp4')">
+          <span class="video-preview">
+            <img src="assets/images/thumbnails/data-discovery.png"
+                alt="Discovering climate datasets for heatwave research">
+            <span class="play-icon" aria-hidden="true">▶</span>
+          </span>
+          <span class="video-label">Discovering Climate Datasets</span>
+          <span class="video-description">
+            Finding and comparing suitable datasets for European
+            heatwave research
+          </span>
+        </button>
       </div>
-      <div class="nav-buttons"><a class="button" href="#slide1">More ↓</a></div>
+
+      <div class="nav-buttons">
+        <a class="button" href="#slide1">More ↓</a>
+      </div>
     </section>
 
     <section class="slide" id="slide1">
       <h2>📊 Analyse and Visualise Climate Data</h2>
-      <p>Turn questions into executable Python analyses and scientific plots, and refine your results in the conversation.</p>
-      <!-- TODO: Add analysis demo; use a video element with controls when asset exists. -->
-      <div class="placeholder video" role="img" aria-label="Placeholder for scientific analysis demonstration">
-        <span class="symbol" aria-hidden="true">🎬</span>
-        <strong>Scientific analysis demo</strong>
-        <small>Example: ERA5 temperature maps or time-series analysis</small>
-        <code>assets/videos/scientific-analysis.mp4</code>
+      <p>
+        Perform scientific analyses and create visualisations using natural
+        language. Explore different climate datasets, work with specialised
+        grid structures and map projections, and interactively refine your
+        results.
+      </p>
+
+      <div class="video-gallery">
+        <button type="button" class="video-card"
+                onclick="openVideo('assets/videos/healpix-plot-waterpark.mp4')">
+          <span class="video-preview">
+            <img src="assets/images/thumbnails/healpix.png"
+                alt="Visualising nextGEMS temperature data on a HEALPix grid">
+            <span class="play-icon" aria-hidden="true">▶</span>
+          </span>
+          <span class="video-label">Visualising HEALPix Data</span>
+          <span class="video-description">Mapping nextGEMS temperature data on a HEALPix grid</span>
+        </button>
+
+        <button type="button" class="video-card"
+                onclick="openVideo('assets/videos/neumayer-polarstereographic.mp4')">
+          <span class="video-preview">
+            <img src="assets/images/thumbnails/neumayer.png"
+                alt="Visualising Neumayer data using a polar stereographic projection">
+            <span class="play-icon" aria-hidden="true">▶</span>
+          </span>
+          <span class="video-label">Mapping Antarctic Climate Data</span>
+          <span class="video-description">Exploring Neumayer data using a polar stereographic projection</span>
+        </button>
       </div>
-      <div class="nav-buttons"><a class="button" href="#slide2">More ↓</a></div>
+
+      <div class="nav-buttons">
+        <a class="button" href="#slide2">More ↓</a>
+      </div>
     </section>
 
     <section class="slide" id="slide2">
       <h2>🗂️ Work With Your Own Data</h2>
-      <p>Explore user-provided scientific datasets on DKRZ systems and adapt analysis code to their actual structure.</p>
-      <!-- TODO: Replace with user-data demonstration. -->
-      <div class="placeholder video" role="img" aria-label="Placeholder for user data demonstration">
-        <span class="symbol" aria-hidden="true">🎬</span>
-        <strong>Bring-your-own-data demo</strong>
-        <small>Example: inspect and analyse a NetCDF or Zarr dataset</small>
-        <code>assets/videos/user-data.mp4</code>
+      <p>
+        Work directly with your scientific datasets stored on DKRZ systems.
+        Explore their structure, inspect variables and metadata, and
+        develop analysis workflows tailored to your data.
+      </p>
+
+      <div class="video-gallery">
+        <button type="button" class="video-card"
+                onclick="openVideo('assets/videos/user-data.mp4')">
+          <span class="video-preview">
+            <img src="assets/images/thumbnails/user-data.png"
+                alt="Exploring user-provided simulation data">
+            <span class="play-icon" aria-hidden="true">▶</span>
+          </span>
+          <span class="video-label">Exploring Your Simulation Data</span>
+          <span class="video-description">
+            Accessing and inspecting user-provided scientific datasets
+            on DKRZ systems
+          </span>
+        </button>
       </div>
-      <div class="nav-buttons"><a class="button" href="#slide3">More ↓</a></div>
+
+      <div class="nav-buttons">
+        <a class="button" href="#slide3">More ↓</a>
+      </div>
     </section>
 
     <section class="slide" id="slide3">
       <h2>📚 Access Scientific Knowledge</h2>
-      <p>Retrieve relevant documentation and information from scientific software repositories to help answer domain-specific research questions.</p>
-      <!-- TODO: Replace with repository/documentation search demonstration. -->
-      <div class="placeholder video" role="img" aria-label="Placeholder for scientific knowledge retrieval demonstration">
-        <span class="symbol" aria-hidden="true">🎬</span>
-        <strong>Documentation and code search demo</strong>
-        <small>Example: a question about scientific software at DKRZ</small>
-        <code>assets/videos/knowledge-retrieval.mp4</code>
+      <p>
+        Search scientific documentation and online resources to answer
+        domain-specific questions, understand climate modelling tools,
+        and navigate HPC systems and services.
+      </p>
+
+      <div class="video-gallery">
+        <button type="button" class="video-card"
+                onclick="openVideo('assets/videos/icon-mkexp.mp4')">
+          <span class="video-preview">
+            <img src="assets/images/thumbnails/icon-mkexp.png"
+                alt="Configuring ICON model experiments using mkexp">
+            <span class="play-icon" aria-hidden="true">▶</span>
+          </span>
+          <span class="video-label">Configuring ICON Experiments</span>
+          <span class="video-description">
+            Exploring ICON documentation and experiment configuration
+            using mkexp on Levante
+          </span>
+        </button>
+
+        <button type="button" class="video-card"
+                onclick="openVideo('assets/videos/slurm-jobs.mp4')">
+          <span class="video-preview">
+            <img src="assets/images/thumbnails/slurm-jobs.png"
+                alt="Finding documentation about Slurm jobs">
+            <span class="play-icon" aria-hidden="true">▶</span>
+          </span>
+          <span class="video-label">Working with Slurm Jobs</span>
+          <span class="video-description">
+            Finding relevant documentation for running and managing
+            jobs on DKRZ's HPC system
+          </span>
+        </button>
       </div>
-      <div class="nav-buttons"><a class="button" href="#slide4">More ↓</a></div>
+
+      <div class="nav-buttons">
+        <a class="button" href="#slide4">More ↓</a>
+      </div>
     </section>
 
     <section class="slide" id="slide4">
       <h2>🔄 From Questions to Scientific Workflows</h2>
-      <p>Combine discovery, data inspection, execution, visualisation, and iterative refinement in a single conversation.</p>
-      <!-- TODO: Replace with an end-to-end ClimateClaw demo. -->
-      <div class="placeholder video" role="img" aria-label="Placeholder for end-to-end scientific workflow demonstration">
-        <span class="symbol" aria-hidden="true">🎬</span>
-        <strong>End-to-end workflow demo</strong>
-        <small>From a scientific question to a generated figure</small>
-        <code>assets/videos/full-workflow.mp4</code>
+      <p>
+        Turn scientific questions into end-to-end research workflows.
+        Combine data discovery, scientific analysis, visualisation,
+        and iterative refinement within a single conversation.
+      </p>
+
+      <div class="video-gallery">
+        <button type="button" class="video-card"
+                onclick="openVideo('assets/videos/modes-of-atmospheric-variability.mp4')">
+          <span class="video-preview">
+            <img src="assets/images/thumbnails/modes-of-atmospheric-variability.png"
+                alt="Exploring atmospheric variability over the North Atlantic">
+            <span class="play-icon" aria-hidden="true">▶</span>
+          </span>
+          <span class="video-label">Modes of Atmospheric Variability</span>
+          <span class="video-description">
+            Exploring atmospheric variability over the North Atlantic
+            using ERA5 sea-level pressure data
+          </span>
+        </button>
+
+        <button type="button" class="video-card"
+                onclick="openVideo('assets/videos/wind-fields-at-north-sea.mp4')">
+          <span class="video-preview">
+            <img src="assets/images/thumbnails/wind-fields.png"
+                alt="Analysing wind fields over the North Sea">
+            <span class="play-icon" aria-hidden="true">▶</span>
+          </span>
+          <span class="video-label">North Sea Wind Fields</span>
+          <span class="video-description">
+            Exploring and visualising wind fields over the North Sea
+            through an interactive scientific workflow
+          </span>
+        </button>
       </div>
-      <div class="nav-buttons"><a class="button" href="#slide5">More ↓</a></div>
+
+      <div class="nav-buttons">
+        <a class="button" href="#slide5">More ↓</a>
+      </div>
     </section>
 
     <section class="slide" id="slide5">
       <h2>💻 Use ClimateClaw Where You Work</h2>
       <p>Access ClimateClaw through its web interface or use the integration for DKRZ JupyterHub.</p>
-      <!-- TODO: Add side-by-side screenshots of both interfaces. -->
-      <div class="placeholder" role="img" aria-label="Placeholder for web and JupyterHub screenshots">
-        <span class="symbol" aria-hidden="true">🖥️</span>
-        <strong>Web interface + JupyterHub screenshots</strong>
-        <code>assets/images/web-interface.png</code>
-        <code>assets/images/jupyterhub.png</code>
+      <div class="interface-images">
+        <figure>
+          <img src="assets/images/web-interface.png"
+              alt="ClimateClaw web interface">
+          <figcaption>Web Interface</figcaption>
+        </figure>
+
+        <figure>
+          <img src="assets/images/jupyterhub.png"
+              alt="ClimateClaw integration in JupyterHub">
+          <figcaption>JupyterHub Integration</figcaption>
+        </figure>
       </div>
-      <div class="nav-buttons"><a class="button" href="#slide6">More ↓</a></div>
+      <div class="nav-buttons">
+        <a class="button" href="#slide6">More ↓</a>
+      </div>
     </section>
 
     <section class="slide" id="slide6">
       <h2>📬 Get Started with ClimateClaw</h2>
-      <p>Available to DKRZ users. Explore the application, read the guides, or share your feedback.</p>
+      <p>
+        ClimateClaw is available to all DKRZ users.
+        Explore the application, read our user guides, and help us
+        improve ClimateClaw by sharing your feedback.
+      </p>
       <div class="link-cards">
         <a class="link-card" href="https://gems.dkrz.de/">🌍 Open ClimateClaw</a>
         <a class="link-card" href="https://pad.gwdg.de/s/NTYoTXRkPv">📚 Web User Guide</a>
         <a class="link-card" href="https://github.com/freva-org/dkrz-jupyter-ai/blob/climateclaw/dkrz_jupyterhub.md">💻 JupyterHub Guide</a>
-        <a class="link-card" href="https://github.com/freva-org/climateclaw">⌨️ Source Code</a>
-        <a class="link-card" href="mailto:freva@dkrz.de">✉️ Questions &amp; Feedback</a>
+        <!-- <a class="link-card" href="https://github.com/freva-org/climateclaw">⌨️ Source Code</a> -->
+        <a class="link-card" href="https://forms.gle/LX8r8xLnrnawrP5B9" target="_blank" rel="noopener noreferrer"> 📝 Feedback Questionnaire </a>
+        <a class="link-card" href="mailto:climateclaw@support.dkrz.de">✉️ Questions &amp; Feedback</a>
       </div>
-      <!-- TODO: Add a feedback questionnaire link when the final URL is available. -->
-      <div class="nav-buttons"><a class="button" href="#intro">Back to Top ↑</a></div>
+      <div class="nav-buttons">
+        <a class="button" href="#intro">Back to Top ↑</a>
+      </div>
+    </section>
+
+    <section class="newsletter" id="newsletter">
+      <h2>Stay Connected</h2>
+      <p>Stay up to date with new ClimateClaw features, improvements and tutorials.</p>
+      <a class="button" href="https://listmonk.dkrz.de/climateclaw/" target="_blank" rel="noopener noreferrer">Subscribe to our Newsletter</a>
     </section>
   </main>
 
@@ -190,25 +688,82 @@
     <p>&copy; <span id="year">2026</span> ClimateClaw · DKRZ · Freva</p>
   </footer>
 
+  <dialog id="video-modal" aria-label="Video player">
+    <button type="button" class="close-modal"
+            aria-label="Close video"
+            onclick="closeVideo()">×</button>
+
+    <video id="modal-video" controls playsinline preload="metadata"></video>
+  </dialog>
+
   <script>
+    const videoModal = document.getElementById('video-modal');
+    const modalVideo = document.getElementById('modal-video');
+    const sections = Array.from(document.querySelectorAll('.slide, .newsletter'));
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
     document.getElementById('year').textContent = new Date().getFullYear();
-    const sections = Array.from(document.querySelectorAll('.slide'));
+
     function scrollToSlide(direction) {
       const currentIndex = sections.reduce((closest, section, index) => {
-        return section.getBoundingClientRect().top <= window.innerHeight / 2 ? index : closest;
+        return section.getBoundingClientRect().top <= window.innerHeight / 2
+          ? index
+          : closest;
       }, 0);
-      const nextIndex = Math.min(Math.max(currentIndex + direction, 0), sections.length - 1);
-      sections[nextIndex].scrollIntoView({ behavior: 'smooth' });
+      const nextIndex = Math.min(
+        Math.max(currentIndex + direction, 0),
+        sections.length - 1
+      );
+      sections[nextIndex].scrollIntoView({
+        behavior: reducedMotion.matches ? 'instant' : 'smooth'
+      });
     }
+
     document.addEventListener('keydown', (event) => {
-      if (event.altKey || event.ctrlKey || event.metaKey ||
-          ['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(document.activeElement.tagName)) return;
+      if (
+        videoModal.open || event.defaultPrevented ||
+        event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+        event.target.closest('input, textarea, select, button, video, [contenteditable="true"]')
+      ) {
+        return;
+      }
+
       if (event.code === 'ArrowDown' || event.code === 'PageDown') {
         event.preventDefault();
         scrollToSlide(1);
       } else if (event.code === 'ArrowUp' || event.code === 'PageUp') {
         event.preventDefault();
         scrollToSlide(-1);
+      }
+    });
+
+    function openVideo(src) {
+      modalVideo.src = src;
+      videoModal.showModal();
+      modalVideo.play().catch((error) => {
+        console.error('Video playback failed:', error);
+      });
+    }
+
+    function closeVideo() {
+      videoModal.close();
+    }
+
+    videoModal.addEventListener('close', () => {
+      modalVideo.pause();
+      modalVideo.removeAttribute('src');
+      modalVideo.load();
+    });
+
+    videoModal.addEventListener('click', (event) => {
+      if (event.target !== videoModal) return;
+
+      const bounds = videoModal.getBoundingClientRect();
+      if (
+        event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom
+      ) {
+        closeVideo();
       }
     });
   </script>
