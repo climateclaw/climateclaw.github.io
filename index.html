@@ -229,28 +229,60 @@
       }
     }
 
-    .newsletter{
-      padding: 4rem 1.5rem;
-      text-align: center;
-      background: linear-gradient(135deg, #17283c, #1c1c1e);
-      border-top: 1px solid #333;
-      scroll-margin-top: 73px;
+    .community-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3rem;
+      width: 100%;
+      max-width: 1000px;
+      margin: 2rem auto 1.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid #405876;
     }
 
-    .newsletter h2{
-      margin-bottom: 1rem;
+    .community-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
-    .newsletter p{
-      color: #c1cbd5;
+    .community-section h3 {
+      color: var(--blue-bright);
+      font-size: 1.4rem;
+      margin: 0 0 1rem;
     }
 
-    .newsletter-contact{
-      margin-top: 2rem;
-      margin-bottom: 0;
+    .community-section p {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.65;
+      max-width: 400px;
+      margin-bottom: 1.5rem;
+    }
+
+    .community-contact {
+      display: block;
+      margin-top: 1rem;
       font-size: 0.95rem;
+      color: var(--blue-bright);
+      text-decoration: none;
     }
 
+    .community-contact:hover {
+      text-decoration: underline;
+    }
+
+    #newsletter {
+      scroll-margin-top: 90px;
+    }
+
+    @media (max-width: 768px) {
+      .community-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+    
     .interface-images{
       display: flex;
       justify-content: center;
@@ -427,6 +459,55 @@
         transition: none;
       }
     }
+
+    .security-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      width: 100%;
+      max-width: 1100px;
+      margin: 2rem auto;
+    }
+
+    .security-card {
+      background: #17283c;
+      border: 1px solid #405876;
+      border-radius: 12px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      color: var(--text);
+    }
+
+    .security-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .security-card h3 {
+      color: var(--blue-bright);
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin: 0 0 1rem;
+    }
+
+    .security-card p {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    @media (max-width: 768px) {
+      .security-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        margin: 1.5rem auto;
+      }
+
+      .security-card {
+        padding: 1.5rem;
+      }
+    }  
   </style>
 </head>
 
@@ -435,9 +516,8 @@
     <a class="brand" href="#intro">ClimateClaw</a>
     <nav aria-label="Main navigation">
       <a href="#slide0">Features</a>
-      <a href="#slide5">Integration</a>
-      <a href="#slide6">Get started</a>
-      <a href="#newsletter">Newsletter</a>
+      <a href="#slide6">Integration</a>
+      <a href="#slide7">Get started</a>
       <a href="https://github.com/freva-org/climateclaw"
         target="_blank"
         rel="noopener noreferrer"
@@ -459,7 +539,7 @@
         <li>📚 Consult scientific documentation and online resources</li>
         <li>💻 Use ClimateClaw on the web or in JupyterHub</li>
         <li>🔒 Keep your data private with a 100% open-weight model hosted at DKRZ</li>
-        <li>🛡️ Safe agentic coding on Levante in an isolated container</li>
+        <li>🛡️ Explore safe agentic coding on Levante in an isolated container</li>
       </ul>
       <div class="nav-buttons">
         <a class="button" href="#slide0">Start Exploring ↓</a>
@@ -649,6 +729,40 @@
     </section>
 
     <section class="slide" id="slide5">
+      <h2>⚙️ Designed for Scientific Computing at DKRZ</h2>
+      <p>AI-assisted research within the infrastructure you already trust.</p>
+      <div class="security-grid">
+        <div class="security-card">
+          <div class="security-icon">🖥️</div>
+          <h3>Locally Hosted AI</h3>
+          <p>
+            Powered by an AI model hosted entirely at DKRZ,
+            without relying on external AI providers for model inference.
+          </p>
+        </div>
+        <div class="security-card">
+          <div class="security-icon">🔒</div>
+          <h3>Data Privacy</h3>
+          <p>
+            Work directly with your scientific datasets without
+            uploading them to external AI services.
+          </p>
+        </div>
+        <div class="security-card">
+          <div class="security-icon">🛡️</div>
+          <h3>Isolated Execution</h3>
+          <p>
+            Run AI-generated code in a containerized environment
+            for safer AI-assisted scientific computing on HPC systems.
+          </p>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <a class="button" href="#slide6">More ↓</a>
+      </div>
+    </section>
+
+    <section class="slide" id="slide6">
       <h2>💻 Use ClimateClaw Where You Work</h2>
       <p>Access ClimateClaw through its web interface or use the integration for DKRZ JupyterHub.</p>
       <div class="interface-images">
@@ -665,36 +779,39 @@
         </figure>
       </div>
       <div class="nav-buttons">
-        <a class="button" href="#slide6">More ↓</a>
+        <a class="button" href="#slide7">More ↓</a>
       </div>
     </section>
 
-    <section class="slide" id="slide6">
-      <h2>📬 Get Started with ClimateClaw</h2>
+    <section class="slide" id="slide7">
+      <h2>🚀 Get Started with ClimateClaw</h2>
       <p>
         ClimateClaw is available to all DKRZ users.
         Explore the application, read our user guides, and help us
         improve ClimateClaw by sharing your feedback.
       </p>
       <div class="link-cards">
-        <a class="link-card" href="https://gems.dkrz.de/">🌍 Open ClimateClaw</a>
+        <a class="link-card" href="https://gems.dkrz.de/chatbot">🌍 Open ClimateClaw</a>
         <a class="link-card" href="https://pad.gwdg.de/s/NTYoTXRkPv">📚 Web User Guide</a>
         <a class="link-card" href="https://github.com/freva-org/dkrz-jupyter-ai/blob/climateclaw/dkrz_jupyterhub.md">💻 JupyterHub Guide</a>
-        <!-- <a class="link-card" href="https://github.com/freva-org/climateclaw">⌨️ Source Code</a> -->
-        <a class="link-card" href="https://forms.gle/LX8r8xLnrnawrP5B9" target="_blank" rel="noopener noreferrer"> 📝 Feedback Questionnaire </a>
-        <a class="link-card" href="mailto:climateclaw@support.dkrz.de">✉️ Questions &amp; Feedback</a>
+      </div>
+      <div class="community-grid">
+        <div class="community-section">
+          <h3>💬 Help Us Improve</h3>
+          <p>Share your experience, suggestions and feedback to help shape the future of ClimateClaw.</p>
+          <a class="link-card" href="https://forms.gle/LX8r8xLnrnawrP5B9" target="_blank" rel="noopener noreferrer">📝 Feedback Questionnaire</a>
+          <a class="community-contact"href="mailto:climateclaw@support.dkrz.de">✉️ climateclaw@support.dkrz.de</a>
+        </div>
+        <div class="community-section" id="newsletter">
+          <h3>📬 Stay Connected</h3>
+          <p>Stay up to date with new ClimateClaw features, improvements and tutorials.</p>
+          <a class="link-card" href="https://listmonk.dkrz.de/climateclaw/" target="_blank" rel="noopener noreferrer"> Subscribe to our Newsletter</a>
+        </div>
       </div>
       <div class="nav-buttons">
         <a class="button" href="#intro">Back to Top ↑</a>
       </div>
     </section>
-
-    <section class="newsletter" id="newsletter">
-      <h2>Stay Connected</h2>
-      <p>Stay up to date with new ClimateClaw features, improvements and tutorials.</p>
-      <a class="button" href="https://listmonk.dkrz.de/climateclaw/" target="_blank" rel="noopener noreferrer">Subscribe to our Newsletter</a>
-    </section>
-  </main>
 
   <footer>
     <p>&copy; <span id="year">2026</span> ClimateClaw · DKRZ · Freva</p>
@@ -711,7 +828,7 @@
   <script>
     const videoModal = document.getElementById('video-modal');
     const modalVideo = document.getElementById('modal-video');
-    const sections = Array.from(document.querySelectorAll('.slide, .newsletter'));
+    const sections = Array.from(document.querySelectorAll('.slide'));
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     document.getElementById('year').textContent = new Date().getFullYear();
